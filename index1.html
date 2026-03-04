@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IZWI LABANTU FORUM | Global Impact</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;700;800&family=Space+Grotesk:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --brand-red: rgb(242, 63, 75); }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #ffffff; 
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        
+        /* Premium Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #000 30%, var(--brand-red) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Billionaire Glass Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Smooth Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+        /* Cursor Glow */
+        .glow {
+            position: fixed; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(242, 63, 75, 0.05) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%; pointer-events: none; z-index: -1;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body class="selection:bg-red-500 selection:text-white">
+
+    <div class="glow" id="glow"></div>
+
+    <header class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-6xl z-[100]">
+        <nav class="glass rounded-full px-8 py-4 flex justify-between items-center shadow-[0_8px_32px_rgba(0,0,0,0.05)]">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-brand-red rounded-lg flex items-center justify-center shadow-lg shadow-red-200">
+                    <span class="text-white font-bold text-xs">ILF</span>
+                </div>
+                <span class="font-display font-bold tracking-tighter text-xl">IZWI LABANTU</span>
+            </div>
+            
+            <div class="hidden md:flex gap-10 text-[11px] font-bold uppercase tracking-widest text-slate-500">
+                <a href="#about" class="hover:text-black transition">Mission</a>
+                <a href="#volunteer" class="hover:text-black transition">Volunteer</a>
+                <a href="#contact" class="hover:text-black transition">Global Office</a>
+            </div>
+
+            <button class="bg-black text-white px-6 py-2.5 rounded-full text-xs font-bold hover:bg-brand-red transition-all duration-500">
+                DONATE
+            </button>
+        </nav>
+    </header>
+
+    <section class="min-h-screen flex flex-col justify-center px-6 relative">
+        <div class="container mx-auto">
+            <div class="max-w-5xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-slate-200 text-[10px] font-bold uppercase tracking-widest mb-10" data-aos="fade-right">
+                    <span class="w-1.5 h-1.5 bg-brand-red rounded-full animate-pulse"></span>
+                    Impact Report 2026
+                </div>
+                <h1 class="font-display text-7xl lg:text-[120px] font-bold tracking-tight leading-[0.85] mb-12">
+                    <span class="text-gradient">Give a Little.</span> <br>
+                    Change a Lot.
+                </h1>
+                <div class="flex flex-col md:flex-row items-start md:items-end gap-12">
+                    <p class="text-xl text-slate-400 font-light max-w-lg leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                        Refining human potential through strategic societal projects and the acquisition of knowledge across the Republic of South Africa.
+                    </p>
+                    <div class="flex gap-4" data-aos="fade-up" data-aos-delay="400">
+                        <button class="w-16 h-16 rounded-full border border-slate-200 flex items-center justify-center hover:bg-brand-red hover:border-brand-red group transition-all duration-500">
+                            <span class="text-2xl group-hover:text-white transition">↓</span>
+                        </button>
+                        <span class="text-[10px] font-bold uppercase tracking-widest self-center text-slate-400">Explore our legacy</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-1/3 h-2/3 bg-slate-50 -z-10 rounded-l-[200px] animate-float"></div>
+    </section>
+
+    <section id="about" class="py-40 bg-slate-50/50">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8 bg-white p-12 lg:p-20 rounded-[48px] shadow-sm border border-slate-100" data-aos="fade-up">
+                    <h2 class="text-brand-red font-bold uppercase tracking-[0.3em] text-[10px] mb-10">Strategic Incorporation</h2>
+                    <p class="text-3xl lg:text-5xl font-bold leading-[1.1] tracking-tight">
+                        Izwi Labantu Forum is a Non-Government Organisation incorporated in terms of the company laws of the Republic of South Africa.
+                    </p>
+                    <div class="mt-16 grid grid-cols-2 md:grid-cols-3 gap-8 text-[11px] font-bold uppercase tracking-wider">
+                        <span class="flex items-center gap-3">/ Fund Raising</span>
+                        <span class="flex items-center gap-3">/ Job Creation</span>
+                        <span class="flex items-center gap-3">/ Media Empowerment</span>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-4 bg-brand-red p-12 rounded-[48px] shadow-2xl flex flex-col justify-between text-white" data-aos="fade-left">
+                    <div class="text-5xl font-display font-bold">“</div>
+                    <p class="text-2xl font-semibold leading-snug">
+                        Service to others is the rent you pay for your room here on Earth.
+                    </p>
+                    <div class="mt-10 font-bold uppercase tracking-widest text-[10px] opacity-60">— Muhammad Ali</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="volunteer" class="py-40 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="group p-16 rounded-[48px] border border-slate-100 hover:bg-black transition-all duration-700" data-aos="fade-up">
+                    <div class="text-brand-red font-bold text-xs mb-10 group-hover:tracking-[1em] transition-all">01. VOLUNTEER</div>
+                    <h3 class="text-4xl font-bold mb-8 group-hover:text-white transition">Become Volunteer</h3>
+                    <p class="text-slate-500 group-hover:text-slate-400 transition-colors leading-relaxed">
+                        To be able to reach out to all our members in our communities, We NEED YOU, as one of our volunteers, which we recognise them as our Supporters. Join the structure available in your area through your Provincial Leader.
+                    </p>
+                </div>
+
+                <div class="group p-16 rounded-[48px] border border-slate-100 hover:bg-brand-red transition-all duration-700" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-brand-red group-hover:text-white font-bold text-xs mb-10 transition-all">02. POVERTY</div>
+                    <h3 class="text-4xl font-bold mb-8 group-hover:text-white transition">Reduced Poverty</h3>
+                    <p class="text-slate-500 group-hover:text-white/80 transition-colors leading-relaxed">
+                        listen to the voice of the hungry and be able to reach our target of feeding a minimum of 100+ of less fortunate families, per year, while empowering them on how to hunt and catch the fish for a long time.
+                    </p>
+                </div>
+
+                <div class="group p-16 rounded-[48px] border border-slate-100 hover:bg-brand-red transition-all duration-700" data-aos="fade-up">
+                    <div class="text-brand-red group-hover:text-white font-bold text-xs mb-10 transition-all">03. FUNDING</div>
+                    <h3 class="text-4xl font-bold mb-8 group-hover:text-white transition">Underprivileged</h3>
+                    <p class="text-slate-500 group-hover:text-white/80 transition-colors leading-relaxed">
+                        Partnerships with Government, Civil Society, Private Companies, Individuals. “No one has ever become poor by giving.” — Anne Frank
+                    </p>
+                </div>
+
+                <div class="group p-16 rounded-[48px] border border-slate-100 hover:bg-black transition-all duration-700" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-brand-red font-bold text-xs mb-10 transition-all">04. SHELTER</div>
+                    <h3 class="text-4xl font-bold mb-8 group-hover:text-white transition">Safe Gathering</h3>
+                    <p class="text-slate-500 group-hover:text-slate-400 transition-colors leading-relaxed">
+                        Dedicated in building safe gathering buildings, e.g. Community Halls, Religious Buildings, Family Homes, Children & Old Age Homes and more.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-black text-white pt-40 pb-20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row justify-between gap-20 items-start border-b border-slate-800 pb-20">
+                <div class="max-w-2xl">
+                    <h2 class="font-display text-7xl font-bold tracking-tighter mb-10">Let's build <br><span class="text-brand-red">the Future.</span></h2>
+                    <p class="text-slate-500 text-lg">Izwi Labantu Forum NPC. Randburg, South Africa.</p>
+                </div>
+                <div class="space-y-12">
+                    <div>
+                        <div class="text-brand-red font-bold uppercase tracking-widest text-[10px] mb-4">Contact Center</div>
+                        <div class="text-4xl font-bold">+27 87 822 1204</div>
+                    </div>
+                    <div>
+                        <div class="text-brand-red font-bold uppercase tracking-widest text-[10px] mb-4">Email Inquiry</div>
+                        <div class="text-4xl font-bold">info@ilf.co.za</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-10 flex flex-col md:flex-row justify-between text-[10px] font-bold text-slate-600 uppercase tracking-[0.3em]">
+                <span>© 2026 IZWI LABANTU FORUM</span>
+                <div class="flex gap-10">
+                    <span>Privacy Protocol</span>
+                    <span>Governance</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true, easing: 'ease-out-cubic' });
+
+        // Glow Cursor Effect
+        const glow = document.getElementById('glow');
+        window.addEventListener('mousemove', (e) => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+    </script>
+</body>
+</html>

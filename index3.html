@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Izwi Labantu Forum | Empowering Communities</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: "#F23F4B",
+              gold: "#C5A368",
+              dark: "#0A0A0B",
+              ink: "#0D1220",
+              stone: "#0F172A",
+            },
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "sans-serif"],
+            serif: ["Playfair Display", "serif"],
+          },
+          boxShadow: {
+            soft: "0 10px 30px rgba(2, 6, 23, 0.08)",
+            glow: "0 20px 60px rgba(242, 63, 75, 0.18)",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root { color-scheme: light; }
+    .noise {
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(255,255,255,0.35) 1px, rgba(0,0,0,0) 0);
+      background-size: 14px 14px;
+      opacity: .10;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+    .hero-bg {
+      background:
+        radial-gradient(1200px 600px at 20% 0%, rgba(242, 63, 75, .25), rgba(0,0,0,0)),
+        radial-gradient(900px 600px at 90% 10%, rgba(197, 163, 104, .18), rgba(0,0,0,0)),
+        linear-gradient(180deg, rgba(10,10,11,.90), rgba(10,10,11,.70)),
+        url("https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1920");
+      background-size: cover;
+      background-position: center;
+    }
+    .glass {
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .focus-ring:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(242, 63, 75, .22);
+      border-color: rgba(242, 63, 75, .55);
+    }
+    .lift { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .lift:hover { transform: translateY(-6px); box-shadow: 0 18px 55px rgba(2,6,23,.12); border-color: rgba(242,63,75,.20); }
+    .badge {
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.10);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+
+<body class="bg-white text-slate-900 antialiased">
+  <!-- Top Announcement -->
+  <div class="bg-brand-dark text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-xs sm:text-sm text-white/80">
+          <span class="font-semibold text-white">Izwi Labantu Forum NPC</span> • Promoting social justice through community empowerment.
+        </p>
+        <div class="flex items-center gap-3">
+          <a href="#donate" class="text-xs font-semibold text-white hover:text-white/80">
+            Donate
+          </a>
+          <span class="text-white/30">|</span>
+          <a href="#contact" class="text-xs font-semibold text-white hover:text-white/80">
+            Contact
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/60 glass">
+    <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-4">
+        <a href="#" class="flex items-center gap-3">
+          <div class="h-11 w-11 rounded-2xl bg-brand-red text-white shadow-glow grid place-items-center">
+            <i class="fa-solid fa-heart-pulse text-lg"></i>
+          </div>
+          <div class="leading-tight">
+            <div class="font-extrabold tracking-tight uppercase text-base sm:text-lg">Izwi Labantu</div>
+            <div class="text-[10px] font-bold uppercase tracking-[0.28em] text-brand-red">Forum NPC</div>
+          </div>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-7 text-[12px] font-semibold text-slate-700">
+          <a href="#" class="hover:text-brand-red">Home</a>
+          <a href="#about" class="hover:text-brand-red">About</a>
+          <a href="#causes" class="hover:text-brand-red">Causes</a>
+          <a href="#donate" class="hover:text-brand-red">Donate</a>
+          <a href="#contact" class="hover:text-brand-red">Contacts</a>
+
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 rounded-full bg-brand-red px-5 py-2.5 text-white shadow-soft hover:brightness-95"
+          >
+            <i class="fa-solid fa-paper-plane text-sm"></i>
+            Contact Form
+          </a>
+        </div>
+
+        <button
+          id="menuBtn"
+          class="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-xl border border-slate-200 text-slate-800 hover:bg-slate-50"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="lg:hidden hidden pb-5">
+        <div class="grid gap-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-soft">
+          <a href="#" class="rounded-xl px-3 py-2 font-semibold hover:bg-slate-50">Home</a>
+          <a href="#about" class="rounded-xl px-3 py-2 font-semibold hover:bg-slate-50">About</a>
+          <a href="#causes" class="rounded-xl px-3 py-2 font-semibold hover:bg-slate-50">Causes</a>
+          <a href="#donate" class="rounded-xl px-3 py-2 font-semibold hover:bg-slate-50">Donate</a>
+          <a href="#contact" class="rounded-xl px-3 py-2 font-semibold hover:bg-slate-50">Contacts</a>
+          <a href="#contact" class="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-4 py-3 font-bold text-white">
+            <i class="fa-solid fa-paper-plane"></i> Contact Form
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative hero-bg">
+    <div class="absolute inset-0 noise"></div>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid min-h-[86vh] items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
+        <div class="text-white">
+          <div class="inline-flex items-center gap-2 rounded-full badge px-4 py-2 text-xs font-bold uppercase tracking-widest">
+            <span class="h-2 w-2 rounded-full bg-brand-red"></span>
+            Established Social Justice Forum
+          </div>
+
+          <h1 class="mt-6 font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">
+            Giving hope to the
+            <span class="italic">underprivileged</span>
+            <span class="font-sans not-italic font-black text-brand-red">communities</span>.
+          </h1>
+
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+            Empowering the voices of our communities and building sustainable projects for a better South Africa.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href="#welcome"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-red px-7 py-4 font-bold text-white shadow-glow hover:brightness-95"
+            >
+              <i class="fa-solid fa-handshake-angle"></i>
+              Become a Volunteer
+            </a>
+
+            <a
+              href="#about"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-4 font-bold text-white hover:bg-white hover:text-brand-dark"
+            >
+              <i class="fa-solid fa-compass"></i>
+              Learn Our Mission
+            </a>
+          </div>
+
+          <div class="mt-10 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-3">
+            <div class="rounded-2xl border border-white/15 bg-white/10 p-4">
+              <div class="text-2xl font-extrabold">100+</div>
+              <div class="text-xs font-semibold uppercase tracking-widest text-white/70">Families supported</div>
+            </div>
+            <div class="rounded-2xl border border-white/15 bg-white/10 p-4">
+              <div class="text-2xl font-extrabold">365</div>
+              <div class="text-xs font-semibold uppercase tracking-widest text-white/70">Days impact</div>
+            </div>
+            <div class="hidden sm:block rounded-2xl border border-white/15 bg-white/10 p-4">
+              <div class="text-2xl font-extrabold">SA</div>
+              <div class="text-xs font-semibold uppercase tracking-widest text-white/70">Community-first</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Card -->
+        <div class="relative">
+          <div class="rounded-[2.25rem] border border-white/15 bg-white/10 p-6 shadow-soft backdrop-blur-md">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.28em] text-white/70">Quick Actions</p>
+                <h3 class="mt-2 text-white font-extrabold text-xl tracking-tight">Get involved today</h3>
+              </div>
+              <div class="h-12 w-12 rounded-2xl bg-brand-gold/20 text-brand-gold grid place-items-center">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+            </div>
+
+            <div class="mt-6 grid gap-3">
+              <a href="#donate" class="group flex items-center justify-between rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-white hover:bg-white hover:text-brand-dark">
+                <span class="font-bold">Donate to a cause</span>
+                <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+              </a>
+              <a href="#welcome" class="group flex items-center justify-between rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-white hover:bg-white hover:text-brand-dark">
+                <span class="font-bold">Volunteer signup</span>
+                <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+              </a>
+              <a href="#contact" class="group flex items-center justify-between rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-white hover:bg-white hover:text-brand-dark">
+                <span class="font-bold">Send a message</span>
+                <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+              </a>
+            </div>
+
+            <div class="mt-6 rounded-2xl border border-white/15 bg-white/5 p-5 text-white/80">
+              <p class="text-sm leading-relaxed">
+                “Service to others is the rent you pay for your room here on Earth.”
+                <span class="block mt-2 text-xs font-bold uppercase tracking-widest text-white/60">Muhammad Ali</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="pointer-events-none absolute -bottom-8 -right-6 hidden sm:block h-32 w-32 rounded-full bg-brand-red/25 blur-2xl"></div>
+          <div class="pointer-events-none absolute -top-10 -left-6 hidden sm:block h-40 w-40 rounded-full bg-brand-gold/20 blur-2xl"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Welcome / About -->
+  <section id="welcome" class="py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-2 lg:items-start">
+        <div>
+          <div class="flex items-center gap-4">
+            <div class="h-[2px] w-12 bg-brand-red"></div>
+            <p class="text-sm font-bold uppercase tracking-[0.28em] text-brand-red">Welcome to our NGO</p>
+          </div>
+
+          <h2 class="mt-6 font-serif text-3xl leading-tight sm:text-4xl lg:text-5xl text-slate-950">
+            Building a more <span class="italic">equitable</span> society for all.
+          </h2>
+
+          <p class="mt-6 text-slate-600 text-base leading-relaxed">
+            Izwi Labantu Forum is a Non-Government Organisation incorporated in terms of the company laws of the Republic
+            of South Africa for the purpose of developing societal projects and promoting particular social and political causes.
+          </p>
+
+          <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-soft">
+              <span class="h-10 w-10 rounded-xl bg-brand-red/10 text-brand-red grid place-items-center">
+                <i class="fa-solid fa-circle-check"></i>
+              </span>
+              <div>
+                <p class="font-bold text-slate-900">Fund Raising</p>
+                <p class="text-sm text-slate-600">Community-powered support.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-soft">
+              <span class="h-10 w-10 rounded-xl bg-brand-red/10 text-brand-red grid place-items-center">
+                <i class="fa-solid fa-circle-check"></i>
+              </span>
+              <div>
+                <p class="font-bold text-slate-900">NGOs Support</p>
+                <p class="text-sm text-slate-600">Partnerships that scale.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-soft">
+              <span class="h-10 w-10 rounded-xl bg-brand-red/10 text-brand-red grid place-items-center">
+                <i class="fa-solid fa-circle-check"></i>
+              </span>
+              <div>
+                <p class="font-bold text-slate-900">Job Creation</p>
+                <p class="text-sm text-slate-600">Empowerment through skills.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-soft">
+              <span class="h-10 w-10 rounded-xl bg-brand-red/10 text-brand-red grid place-items-center">
+                <i class="fa-solid fa-circle-check"></i>
+              </span>
+              <div>
+                <p class="font-bold text-slate-900">Media Empowerment</p>
+                <p class="text-sm text-slate-600">Voice, reach, impact.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 flex flex-wrap gap-3">
+            <a href="#" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-6 py-3.5 font-bold text-white shadow-glow hover:brightness-95">
+              <i class="fa-solid fa-user-plus"></i>
+              Become a Member
+            </a>
+            <a href="#" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 font-bold text-slate-800 hover:bg-slate-50">
+              <i class="fa-solid fa-file-pdf text-brand-red"></i>
+              Membership Form
+            </a>
+          </div>
+        </div>
+
+        <!-- Feature cards (cleaner + consistent) -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="lift rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
+            <div class="flex items-center justify-between">
+              <div class="h-12 w-12 rounded-2xl bg-brand-gold/12 text-brand-gold grid place-items-center text-xl">
+                <i class="fa-solid fa-user-group"></i>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Volunteer</span>
+            </div>
+            <h4 class="mt-5 text-lg font-extrabold text-slate-900">Become a Volunteer</h4>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Join the structure available in your area through your Provincial Leader. We need you as a supporter.
+            </p>
+            <p class="mt-4 text-xs font-bold uppercase tracking-widest text-brand-gold">
+              Learn more <i class="fa-solid fa-arrow-right ml-1"></i>
+            </p>
+          </div>
+
+          <div class="lift rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
+            <div class="flex items-center justify-between">
+              <div class="h-12 w-12 rounded-2xl bg-brand-gold/12 text-brand-gold grid place-items-center text-xl">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Funding</span>
+            </div>
+            <h4 class="mt-5 text-lg font-extrabold text-slate-900">Funding</h4>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Funds are raised through fundraising campaigns in partnership with Government and Private Companies.
+            </p>
+            <p class="mt-4 text-xs font-bold uppercase tracking-widest text-brand-gold">
+              Support a cause <i class="fa-solid fa-arrow-right ml-1"></i>
+            </p>
+          </div>
+
+          <div class="lift rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
+            <div class="flex items-center justify-between">
+              <div class="h-12 w-12 rounded-2xl bg-brand-gold/12 text-brand-gold grid place-items-center text-xl">
+                <i class="fa-solid fa-wheat-awn"></i>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Poverty</span>
+            </div>
+            <h4 class="mt-5 text-lg font-extrabold text-slate-900">Reduced Poverty</h4>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Listening to the voice of the hungry and reaching our target of feeding 100+ families per year.
+            </p>
+            <p class="mt-4 text-xs font-bold uppercase tracking-widest text-brand-gold">
+              See impact <i class="fa-solid fa-arrow-right ml-1"></i>
+            </p>
+          </div>
+
+          <div class="lift rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
+            <div class="flex items-center justify-between">
+              <div class="h-12 w-12 rounded-2xl bg-brand-gold/12 text-brand-gold grid place-items-center text-xl">
+                <i class="fa-solid fa-building-ngo"></i>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Shelter</span>
+            </div>
+            <h4 class="mt-5 text-lg font-extrabold text-slate-900">Shelter</h4>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Dedicated to building safe gathering halls, family homes, and children’s homes.
+            </p>
+            <p class="mt-4 text-xs font-bold uppercase tracking-widest text-brand-gold">
+              Get involved <i class="fa-solid fa-arrow-right ml-1"></i>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Causes -->
+  <section id="causes" class="py-20 sm:py-24 bg-slate-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <div class="flex items-center justify-center gap-4">
+          <div class="h-[2px] w-12 bg-brand-red"></div>
+          <p class="text-sm font-bold uppercase tracking-[0.28em] text-brand-red">Our Focus Areas</p>
+          <div class="h-[2px] w-12 bg-brand-red"></div>
+        </div>
+        <h2 class="mt-6 font-serif text-3xl sm:text-4xl lg:text-5xl italic text-slate-900">Our Causes</h2>
+        <p class="mt-4 text-slate-600 font-medium leading-relaxed">
+          Dedicated to sustainable social development and justice through targeted initiatives.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-6 lg:grid-cols-2">
+        <!-- Card -->
+        <article class="lift overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft">
+          <div class="grid md:grid-cols-5">
+            <div class="relative md:col-span-2 min-h-[220px]">
+              <img
+                src="https://images.unsplash.com/photo-1488415032361-b7e238421f1b?auto=format&fit=crop&q=80&w=1000"
+                alt="Community Meal"
+                class="absolute inset-0 h-full w-full object-cover"
+              />
+              <div class="absolute inset-0 bg-black/15"></div>
+            </div>
+            <div class="p-8 md:col-span-3">
+              <div class="flex items-start justify-between gap-4">
+                <div class="h-12 w-12 rounded-2xl bg-brand-red/10 text-brand-red grid place-items-center text-xl">
+                  <i class="fa-solid fa-bowl-food"></i>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Poverty</span>
+              </div>
+              <h3 class="mt-5 text-xl font-extrabold tracking-tight text-slate-900">Fund for Poverty</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                Give hope to the poor. Help us feed and train families so they can continuously support themselves.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lift overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft">
+          <div class="grid md:grid-cols-5">
+            <div class="relative md:col-span-2 min-h-[220px]">
+              <img
+                src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80&w=1000"
+                alt="Support and Relief"
+                class="absolute inset-0 h-full w-full object-cover"
+              />
+              <div class="absolute inset-0 bg-black/15"></div>
+            </div>
+            <div class="p-8 md:col-span-3">
+              <div class="flex items-start justify-between gap-4">
+                <div class="h-12 w-12 rounded-2xl bg-brand-red/10 text-brand-red grid place-items-center text-xl">
+                  <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Relief</span>
+              </div>
+              <h3 class="mt-5 text-xl font-extrabold tracking-tight text-slate-900">Fund for Extra Activities</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                Help us respond to unfortunate incidents and provide support where communities need it most.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lift overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft">
+          <div class="grid md:grid-cols-5">
+            <div class="relative md:col-span-2 min-h-[220px]">
+              <img
+                src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&q=80&w=1000"
+                alt="Handshake Agreement"
+                class="absolute inset-0 h-full w-full object-cover"
+              />
+              <div class="absolute inset-0 bg-black/15"></div>
+            </div>
+            <div class="p-8 md:col-span-3">
+              <div class="flex items-start justify-between gap-4">
+                <div class="h-12 w-12 rounded-2xl bg-brand-red/10 text-brand-red grid place-items-center text-xl">
+                  <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Work</span>
+              </div>
+              <h3 class="mt-5 text-xl font-extrabold tracking-tight text-slate-900">Fund for Working Class</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                Supporting and listening to South African working-class communities with real delivery and action.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lift overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft">
+          <div class="grid md:grid-cols-5">
+            <div class="relative md:col-span-2 min-h-[220px]">
+              <img
+                src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1000"
+                alt="Business Vision"
+                class="absolute inset-0 h-full w-full object-cover"
+              />
+              <div class="absolute inset-0 bg-black/15"></div>
+            </div>
+            <div class="p-8 md:col-span-3">
+              <div class="flex items-start justify-between gap-4">
+                <div class="h-12 w-12 rounded-2xl bg-brand-red/10 text-brand-red grid place-items-center text-xl">
+                  <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Business</span>
+              </div>
+              <h3 class="mt-5 text-xl font-extrabold tracking-tight text-slate-900">Small Businesses & Entrepreneurs</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                Help small businesses and community projects get the resources they need to keep going.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lift overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft">
+          <div class="grid md:grid-cols-5">
+            <div class="relative md:col-span-2 min-h-[220px]">
+              <img
+                src="https://images.unsplash.com/photo-1516939884455-1445c8652f83?auto=format&fit=crop&q=80&w=1000"
+                alt="Community Building"
+                class="absolute inset-0 h-full w-full object-cover"
+              />
+              <div class="absolute inset-0 bg-black/15"></div>
+            </div>
+            <div class="p-8 md:col-span-3">
+              <div class="flex items-start justify-between gap-4">
+                <div class="h-12 w-12 rounded-2xl bg-brand-red/10 text-brand-red grid place-items-center text-xl">
+                  <i class="fa-solid fa-house-medical"></i>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Home</span>
+              </div>
+              <h3 class="mt-5 text-xl font-extrabold tracking-tight text-slate-900">Fund for Home</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                Building safe community spaces like churches, halls, and clinics where people unite and support each other.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lift overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft">
+          <div class="grid md:grid-cols-5">
+            <div class="relative md:col-span-2 min-h-[220px]">
+              <img
+                src="https://images.unsplash.com/photo-1503676899687-74901ba51c59?auto=format&fit=crop&q=80&w=1000"
+                alt="Learning and Growth"
+                class="absolute inset-0 h-full w-full object-cover"
+              />
+              <div class="absolute inset-0 bg-black/15"></div>
+            </div>
+            <div class="p-8 md:col-span-3">
+              <div class="flex items-start justify-between gap-4">
+                <div class="h-12 w-12 rounded-2xl bg-brand-red/10 text-brand-red grid place-items-center text-xl">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Education</span>
+              </div>
+              <h3 class="mt-5 text-xl font-extrabold tracking-tight text-slate-900">Fund for Education</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                Supporting learning, skills, values, and habits beyond basic and higher education.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Donation (modern split card) -->
+  <section id="donate" class="py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="overflow-hidden rounded-[2.5rem] border border-slate-200 bg-white shadow-soft">
+        <div class="grid lg:grid-cols-2">
+          <div class="relative min-h-[320px] lg:min-h-[560px]">
+            <img
+              src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1400"
+              alt="Empowering Children"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/10"></div>
+
+            <div class="relative p-8 sm:p-10 lg:p-12 text-white">
+              <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest">
+                <i class="fa-solid fa-heart text-brand-red"></i>
+                Make a Donation
+              </div>
+
+              <h2 class="mt-6 font-serif text-3xl sm:text-4xl lg:text-5xl italic leading-tight">
+                Help us fund real community change.
+              </h2>
+
+              <p class="mt-4 max-w-md text-white/85 leading-relaxed">
+                Every contribution supports feeding, relief work, skills development, and community empowerment.
+              </p>
+
+              <div class="mt-8 flex flex-wrap gap-3 opacity-95">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" class="h-8 bg-white p-1.5 rounded-lg" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" class="h-8 bg-white p-1.5 rounded-lg" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" class="h-8 bg-white p-1.5 rounded-lg" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Discover_Card_logo.svg" alt="Discover" class="h-8 bg-white p-1.5 rounded-lg" />
+              </div>
+            </div>
+          </div>
+
+          <div class="p-8 sm:p-10 lg:p-12">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Secure Donation</p>
+                <h3 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">Donate now</h3>
+              </div>
+              <div class="h-12 w-12 rounded-2xl bg-brand-red/10 text-brand-red grid place-items-center">
+                <i class="fa-solid fa-shield-heart"></i>
+              </div>
+            </div>
+
+            <form class="mt-8 space-y-6" action="#">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-widest text-slate-600">Payment Type</label>
+                <div class="mt-3 flex gap-4">
+                  <label class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 cursor-pointer hover:bg-slate-50">
+                    <input type="radio" name="payment_type" class="h-4 w-4 accent-brand-red" checked />
+                    <span class="font-semibold text-slate-800">One Time</span>
+                  </label>
+                  <label class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 cursor-pointer hover:bg-slate-50">
+                    <input type="radio" name="payment_type" class="h-4 w-4 accent-brand-red" />
+                    <span class="font-semibold text-slate-800">Recurring</span>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-widest text-slate-600">I want to donate for</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Community Support, Reduced Poverty"
+                  class="mt-3 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 placeholder:text-slate-400 focus-ring"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-widest text-slate-600">Donation amount</label>
+                <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="amount" class="peer hidden" />
+                    <span class="block rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center font-extrabold text-slate-800 hover:bg-slate-50 peer-checked:border-brand-red peer-checked:bg-brand-red peer-checked:text-white">
+                      R20
+                    </span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="amount" class="peer hidden" />
+                    <span class="block rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center font-extrabold text-slate-800 hover:bg-slate-50 peer-checked:border-brand-red peer-checked:bg-brand-red peer-checked:text-white">
+                      R50
+                    </span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="amount" class="peer hidden" />
+                    <span class="block rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center font-extrabold text-slate-800 hover:bg-slate-50 peer-checked:border-brand-red peer-checked:bg-brand-red peer-checked:text-white">
+                      R100
+                    </span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="amount" class="peer hidden" />
+                    <span class="block rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center font-extrabold text-slate-800 hover:bg-slate-50 peer-checked:border-brand-red peer-checked:bg-brand-red peer-checked:text-white">
+                      R200
+                    </span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="amount" class="peer hidden" />
+                    <span class="block rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center font-extrabold text-slate-800 hover:bg-slate-50 peer-checked:border-brand-red peer-checked:bg-brand-red peer-checked:text-white">
+                      R500
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full rounded-2xl bg-brand-red px-6 py-4 font-black uppercase tracking-widest text-white shadow-glow hover:brightness-95"
+              >
+                Donate Now
+              </button>
+
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Tip: Replace this form action with your payment gateway checkout link or backend endpoint.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Volunteer + Impact CTA -->
+  <section id="about" class="py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="rounded-[2.5rem] border border-slate-200 bg-white p-10 shadow-soft">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Volunteer</p>
+              <h3 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">Become a Volunteer</h3>
+            </div>
+            <div class="h-12 w-12 rounded-2xl bg-brand-red/10 text-brand-red grid place-items-center">
+              <i class="fa-solid fa-handshake-angle"></i>
+            </div>
+          </div>
+          <p class="mt-4 text-slate-600 leading-relaxed">
+            Join your hand with us for a better life and beautiful future. Support local structures and help drive real projects.
+          </p>
+          <a href="#contact" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 font-bold text-white hover:opacity-90">
+            Get started <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="relative overflow-hidden rounded-[2.5rem] border border-slate-200 shadow-soft">
+          <img
+            src="https://images.unsplash.com/photo-1524062731217-640ba3c263d0?auto=format&fit=crop&q=80&w=1600"
+            alt="Community Support"
+            class="absolute inset-0 h-full w-full object-cover"
+          />
+          <div class="absolute inset-0 bg-brand-dark/75"></div>
+
+          <div class="relative p-10 text-white">
+            <p class="text-xs font-bold uppercase tracking-widest text-white/70">We Need Your Help</p>
+            <h3 class="mt-2 font-serif text-3xl sm:text-4xl">Let’s build stability and hope.</h3>
+
+            <p class="mt-5 text-lg font-bold italic text-brand-red">
+              Let’s stop hunger, uplift the marginalised, give hope to the hopeless, and build well-being in our society.
+            </p>
+
+            <p class="mt-4 text-white/80 leading-relaxed">
+              Izwi Labantu Forum is dedicated to feeding and empowering the less fortunate and the underprivileged.
+            </p>
+
+            <a href="#donate" class="mt-7 inline-flex items-center gap-2 rounded-xl bg-brand-red px-6 py-3.5 font-black uppercase tracking-widest text-white hover:brightness-95">
+              Donate <i class="fa-solid fa-heart"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20 sm:py-24 bg-slate-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
+        <div>
+          <div class="flex items-center gap-4">
+            <div class="h-[2px] w-12 bg-brand-red"></div>
+            <p class="text-sm font-bold uppercase tracking-[0.28em] text-brand-red">Get in touch</p>
+          </div>
+          <h2 class="mt-6 font-serif text-3xl sm:text-4xl lg:text-5xl text-slate-900">
+            Contact Izwi Labantu Forum
+          </h2>
+          <p class="mt-4 text-slate-600 leading-relaxed">
+            Send us a message for membership, volunteering, partnerships, or general enquiries.
+          </p>
+
+          <div class="mt-8 grid gap-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+              <div class="flex items-start gap-3">
+                <div class="h-10 w-10 rounded-xl bg-brand-red/10 text-brand-red grid place-items-center">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <p class="font-bold text-slate-900">Location</p>
+                  <p class="text-sm text-slate-600">South Africa</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+              <div class="flex items-start gap-3">
+                <div class="h-10 w-10 rounded-xl bg-brand-red/10 text-brand-red grid place-items-center">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <p class="font-bold text-slate-900">Email</p>
+                  <p class="text-sm text-slate-600">info@izwe-labantu.org (replace)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[2.5rem] border border-slate-200 bg-white p-8 sm:p-10 shadow-soft">
+          <h3 class="text-2xl font-extrabold tracking-tight text-slate-900">Send a message</h3>
+          <p class="mt-2 text-sm text-slate-600">We usually respond within 24–48 hours.</p>
+
+          <form class="mt-7 space-y-4" action="#">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <input
+                type="text"
+                placeholder="First name"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 focus-ring"
+              />
+              <input
+                type="text"
+                placeholder="Last name"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 focus-ring"
+              />
+            </div>
+
+            <input
+              type="email"
+              placeholder="Email address"
+              class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 focus-ring"
+            />
+
+            <input
+              type="text"
+              placeholder="Subject"
+              class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 focus-ring"
+            />
+
+            <textarea
+              rows="5"
+              placeholder="Your message"
+              class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 focus-ring"
+            ></textarea>
+
+            <button
+              type="submit"
+              class="w-full rounded-2xl bg-slate-900 px-6 py-4 font-black uppercase tracking-widest text-white hover:opacity-95"
+            >
+              Send Message
+            </button>
+
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Hook this form into your backend or a service like Formspree. Right now it’s frontend only.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-brand-dark text-slate-300">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-xl bg-brand-red text-white grid place-items-center font-black">IL</div>
+            <div>
+              <p class="font-extrabold uppercase tracking-tight text-white">Izwi Labantu Forum</p>
+              <p class="text-xs font-bold uppercase tracking-[0.28em] text-white/70">Forum NPC</p>
+            </div>
+          </div>
+          <p class="mt-4 max-w-sm text-sm text-white/70">
+            Promoting social justice and political causes through communal empowerment.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#" class="h-12 w-12 rounded-full border border-white/10 grid place-items-center hover:bg-brand-red hover:border-brand-red transition">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="#" class="h-12 w-12 rounded-full border border-white/10 grid place-items-center hover:bg-brand-red hover:border-brand-red transition">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+          <a href="#" class="h-12 w-12 rounded-full border border-white/10 grid place-items-center hover:bg-brand-red hover:border-brand-red transition">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 border-t border-white/10 pt-8 text-center text-[10px] font-bold uppercase tracking-[0.4em] text-white/60">
+        &copy; 2026 Izwi Labantu Forum NPC. Built with Purpose.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById("menuBtn");
+    const menu = document.getElementById("mobileMenu");
+
+    btn?.addEventListener("click", () => {
+      const isOpen = !menu.classList.contains("hidden");
+      menu.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    // close mobile menu when clicking links
+    menu?.querySelectorAll('a[href^="#"], a[href="/"], a[href="#"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        menu.classList.add("hidden");
+        btn.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+</body>
+</html>

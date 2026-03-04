@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IZWI LABANTU FORUM | Demo Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;700;800&family=Space+Grotesk:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --brand-red: rgb(242, 63, 75); }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #f8fafc; 
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .preview-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            overflow: hidden;
+            border-radius: 1.5rem;
+            background: #fff;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .preview-container:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -10px rgba(242, 63, 75, 0.2);
+        }
+
+        .preview-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1600px; /* Large width for scaling */
+            height: 900px;
+            border: none;
+            transform: scale(0.25); /* Scale down to 25% */
+            transform-origin: 0 0;
+            pointer-events: none; /* Disable interaction in preview */
+        }
+
+        @media (min-width: 1024px) {
+            .preview-iframe {
+                transform: scale(0.25);
+            }
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+        }
+
+        .preview-container:hover .overlay {
+            opacity: 1;
+        }
+
+        .demo-card {
+            cursor: pointer;
+        }
+
+        .glow {
+            position: fixed; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(242, 63, 75, 0.05) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%; pointer-events: none; z-index: -1;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body class="selection:bg-red-500 selection:text-white">
+
+    <div class="glow" id="glow"></div>
+
+    <header class="py-12 px-6">
+        <div class="container mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-slate-200 text-[10px] font-bold uppercase tracking-widest mb-6">
+                <span class="w-1.5 h-1.5 bg-brand-red rounded-full animate-pulse"></span>
+                Design Exploration 2026
+            </div>
+            <h1 class="font-display text-5xl lg:text-7xl font-bold tracking-tight mb-4">
+                Izwi Labantu <span class="text-red-500">Demos</span>
+            </h1>
+            <p class="text-slate-500 max-w-2xl mx-auto text-lg">
+                Explore the various design iterations and concepts developed for the Izwi Labantu Forum platform.
+            </p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 pb-24">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            
+            <!-- Demo 1 -->
+            <a href="index1.html" class="demo-card group">
+                <div class="preview-container">
+                    <iframe src="index1.html" class="preview-iframe"></iframe>
+                    <div class="overlay">
+                        <div class="text-white">
+                            <p class="text-[10px] font-bold uppercase tracking-widest mb-1">Concept 01</p>
+                            <h3 class="text-2xl font-bold">Global Impact</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-between items-center px-2">
+                    <span class="font-bold text-slate-400 group-hover:text-black transition">Demo One</span>
+                    <span class="text-brand-red font-bold text-xs uppercase tracking-widest opacity-0 group-hover:opacity-100 transition">View Full →</span>
+                </div>
+            </a>
+
+            <!-- Demo 2 -->
+            <a href="index2.html" class="demo-card group">
+                <div class="preview-container">
+                    <iframe src="index2.html" class="preview-iframe"></iframe>
+                    <div class="overlay">
+                        <div class="text-white">
+                            <p class="text-[10px] font-bold uppercase tracking-widest mb-1">Concept 02</p>
+                            <h3 class="text-2xl font-bold">Community Focus</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-between items-center px-2">
+                    <span class="font-bold text-slate-400 group-hover:text-black transition">Demo Two</span>
+                    <span class="text-brand-red font-bold text-xs uppercase tracking-widest opacity-0 group-hover:opacity-100 transition">View Full →</span>
+                </div>
+            </a>
+
+            <!-- Demo 3 -->
+            <a href="index3.html" class="demo-card group">
+                <div class="preview-container">
+                    <iframe src="index3.html" class="preview-iframe"></iframe>
+                    <div class="overlay">
+                        <div class="text-white">
+                            <p class="text-[10px] font-bold uppercase tracking-widest mb-1">Concept 03</p>
+                            <h3 class="text-2xl font-bold">Modern Philanthropy</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-between items-center px-2">
+                    <span class="font-bold text-slate-400 group-hover:text-black transition">Demo Three</span>
+                    <span class="text-brand-red font-bold text-xs uppercase tracking-widest opacity-0 group-hover:opacity-100 transition">View Full →</span>
+                </div>
+            </a>
+
+            <!-- Demo 4 -->
+            <a href="index4.html" class="demo-card group">
+                <div class="preview-container">
+                    <iframe src="index4.html" class="preview-iframe"></iframe>
+                    <div class="overlay">
+                        <div class="text-white">
+                            <p class="text-[10px] font-bold uppercase tracking-widest mb-1">Concept 04</p>
+                            <h3 class="text-2xl font-bold">Clean & Minimal</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-between items-center px-2">
+                    <span class="font-bold text-slate-400 group-hover:text-black transition">Demo Four</span>
+                    <span class="text-brand-red font-bold text-xs uppercase tracking-widest opacity-0 group-hover:opacity-100 transition">View Full →</span>
+                </div>
+            </a>
+
+            <!-- Demo 5 -->
+            <a href="index5.html" class="demo-card group">
+                <div class="preview-container">
+                    <iframe src="index5.html" class="preview-iframe"></iframe>
+                    <div class="overlay">
+                        <div class="text-white">
+                            <p class="text-[10px] font-bold uppercase tracking-widest mb-1">Concept 05</p>
+                            <h3 class="text-2xl font-bold">Empowerment Portal</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-between items-center px-2">
+                    <span class="font-bold text-slate-400 group-hover:text-black transition">Demo Five</span>
+                    <span class="text-brand-red font-bold text-xs uppercase tracking-widest opacity-0 group-hover:opacity-100 transition">View Full →</span>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <footer class="py-12 border-t border-slate-200">
+        <div class="container mx-auto px-6 text-center text-[10px] font-bold text-slate-400 uppercase tracking-[0.3em]">
+            © 2026 IZWI LABANTU FORUM • DESIGN SYSTEM
+        </div>
+    </footer>
+
+    <script>
+        // Glow Cursor Effect
+        const glow = document.getElementById('glow');
+        window.addEventListener('mousemove', (e) => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+    </script>
+</body>
+</html>
