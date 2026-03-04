@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Izwi Labantu Forum | Empowering Communities</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#F23F4B',
+                            gold: '#C5A368',
+                            dark: '#0A0A0B',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+
+<body class="bg-[#FCFCFC] text-slate-900 antialiased">
+
+    <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-3">
+                <div class="w-11 h-11 bg-brand-red rounded-xl flex items-center justify-center text-white shadow-lg">
+                    <i class="fa-solid fa-heart-pulse text-xl"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-xl leading-none uppercase tracking-tighter">Izwi Labantu</span>
+                    <span class="text-[10px] font-bold text-brand-red uppercase tracking-[0.2em]">Forum NPC</span>
+                </div>
+            </a>
+
+            <div
+                class="hidden lg:flex items-center space-x-8 font-bold text-[11px] uppercase tracking-[0.15em] text-slate-600">
+                <a href="#" class="text-brand-red">Home</a>
+                <a href="#about" class="hover:text-brand-red transition-colors">About Us</a>
+                <a href="#" class="hover:text-brand-red transition-colors">Correspondence</a>
+                <a href="#" class="hover:text-brand-red transition-colors">Contacts</a>
+                <a href="#contact-form"
+                    class="bg-brand-red text-white px-7 py-3 rounded-full hover:bg-brand-dark transition-all shadow-lg shadow-red-200">
+                    Contact Form
+                </a>
+            </div>
+
+            <button class="lg:hidden text-2xl"><i class="fa-solid fa-bars-staggered"></i></button>
+        </nav>
+    </header>
+
+    <section class="relative min-h-screen flex items-center pt-20 hero-gradient">
+        <div class="container mx-auto px-6 text-center text-white">
+            <span
+                class="inline-block py-2 px-4 bg-white/10 backdrop-blur-md rounded-full text-xs font-bold uppercase tracking-widest mb-6">Established
+                Social Justice Forum</span>
+            <h1 class="text-5xl lg:text-8xl font-serif mb-8 leading-tight italic">Giving Hope to the <br><span
+                    class="text-brand-red not-italic font-sans font-black">Underprivileged</span></h1>
+            <p class="text-lg lg:text-xl text-slate-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Empowering the voices of our communities and building sustainable projects for a better South Africa.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-5 justify-center">
+                <a href="#welcome"
+                    class="bg-brand-red text-white px-10 py-5 rounded-full font-bold text-lg hover:scale-105 transition-all shadow-2xl">Become
+                    a Volunteer</a>
+                <a href="#about"
+                    class="bg-white/10 backdrop-blur-lg border border-white/30 px-10 py-5 rounded-full font-bold text-lg hover:bg-white hover:text-brand-dark transition-all">Learn
+                    Our Mission</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="welcome" class="py-32 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-start gap-20">
+                <div class="lg:w-1/2">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="w-12 h-[2px] bg-brand-red"></div>
+                        <span class="text-brand-red font-bold uppercase tracking-[0.3em] text-sm">Welcome to our
+                            NGO</span>
+                    </div>
+                    <h2 class="text-4xl lg:text-6xl font-serif text-slate-950 mb-8">Building a more <span
+                            class="italic">equitable</span> society for all.</h2>
+                    <p class="text-slate-600 text-lg leading-relaxed mb-10">
+                        Izwi Labantu Forum is a Non-Government Organisation incorporated in terms of the company laws of
+                        the Republic of South Africa for the purpose of, among other, developing societal projects and
+                        organised to promote particular social and political causes.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-y-6 gap-x-12 mb-12">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-red"></i>
+                            <span class="font-bold text-slate-800 tracking-wide">Fund Raising</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-red"></i>
+                            <span class="font-bold text-slate-800 tracking-wide">NGOs Support</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-red"></i>
+                            <span class="font-bold text-slate-800 tracking-wide">Job Creation</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-red"></i>
+                            <span class="font-bold text-slate-800 tracking-wide">Media Empowerment</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#"
+                            class="bg-brand-red text-white px-8 py-4 rounded-xl font-bold shadow-xl shadow-red-100 hover:bg-brand-dark transition-colors">Become
+                            A Member</a>
+                        <a href="#"
+                            class="border border-slate-200 bg-white text-slate-700 px-8 py-4 rounded-xl font-bold hover:bg-slate-50 transition-colors flex items-center gap-2">
+                            <i class="fa-solid fa-file-pdf"></i> Membership Form
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2 grid sm:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 feature-card">
+                        <div
+                            class="w-14 h-14 bg-brand-gold/10 text-brand-gold rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-user-group"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Become Volunteer</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">Join the structure available in your area
+                            through your Provincial Leader. We NEED YOU as one of our supporters.</p>
+                        <blockquote
+                            class="text-[11px] font-bold text-brand-gold uppercase tracking-widest italic border-l-2 border-brand-gold pl-4">
+                            "Service to others is the rent you pay for your room here on Earth." — Muhammad Ali
+                        </blockquote>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 feature-card">
+                        <div
+                            class="w-14 h-14 bg-brand-gold/10 text-brand-gold rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Funding</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">Funds are raised through fundraising
+                            campaigns in partnership with Government and Private Companies.</p>
+                        <blockquote
+                            class="text-[11px] font-bold text-brand-gold uppercase tracking-widest italic border-l-2 border-brand-gold pl-4">
+                            "No one has ever become poor by giving." — Anne Frank
+                        </blockquote>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 feature-card">
+                        <div
+                            class="w-14 h-14 bg-brand-gold/10 text-brand-gold rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-wheat-awn"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Reduced Poverty</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">Listening to the voice of the hungry and
+                            reaching our target of feeding 100+ families per year.</p>
+                        <blockquote
+                            class="text-[11px] font-bold text-brand-gold uppercase tracking-widest italic border-l-2 border-brand-gold pl-4">
+                            "Teach a man to fish you feed him for a lifetime." — Proverb
+                        </blockquote>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 feature-card">
+                        <div
+                            class="w-14 h-14 bg-brand-gold/10 text-brand-gold rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-building-ngo"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Shelter</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">Dedicated to building safe gathering
+                            halls, family homes, and children's homes.</p>
+                        <blockquote
+                            class="text-[11px] font-bold text-brand-gold uppercase tracking-widest italic border-l-2 border-brand-gold pl-4">
+                            "May every Window open to Great Possibilities." — J. McQueen
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="donate" class="overflow-hidden">
+        <div class="flex flex-col lg:flex-row min-h-[600px]">
+            <div class="lg:w-1/2 relative min-h-[400px]">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1200"
+                    alt="Empowering Children" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/10"></div>
+            </div>
+
+            <div class="lg:w-1/2 bg-brand-red p-12 lg:p-20 text-white flex flex-col justify-center">
+                <h2 class="text-4xl font-serif mb-10 italic">Make a Donation Now!</h2>
+
+                <div class="flex flex-wrap gap-4 mb-10 opacity-90">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa"
+                        class="h-8 bg-white p-1 rounded">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard"
+                        class="h-8 bg-white p-1 rounded">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal"
+                        class="h-8 bg-white p-1 rounded">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Discover_Card_logo.svg" alt="Discover"
+                        class="h-8 bg-white p-1 rounded">
+                </div>
+
+                <form action="#" class="space-y-8">
+                    <div>
+                        <label class="block font-bold text-sm uppercase tracking-widest mb-4">Payment Type</label>
+                        <div class="flex gap-6">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="payment_type" class="w-5 h-5 accent-brand-dark" checked>
+                                <span class="font-medium">One Time</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="payment_type" class="w-5 h-5 accent-brand-dark">
+                                <span class="font-medium">Recurring</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-sm uppercase tracking-widest mb-4">I want to Donate for
+                            *</label>
+                        <input type="text" placeholder="e.g. Community Support, Reduced Poverty"
+                            class="w-full bg-white/10 border border-white/30 rounded-lg p-4 focus:bg-white/20 focus:outline-none placeholder:text-white/60">
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-sm uppercase tracking-widest mb-4">How much do you want to
+                            donate</label>
+                        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                            <label
+                                class="flex items-center justify-center p-3 border border-white/30 rounded-lg cursor-pointer hover:bg-white hover:text-brand-red transition-all">
+                                <input type="radio" name="amount" class="hidden peer">
+                                <span class="font-bold">R20</span>
+                            </label>
+                            <label
+                                class="flex items-center justify-center p-3 border border-white/30 rounded-lg cursor-pointer hover:bg-white hover:text-brand-red transition-all">
+                                <input type="radio" name="amount" class="hidden">
+                                <span class="font-bold">R50</span>
+                            </label>
+                            <label
+                                class="flex items-center justify-center p-3 border border-white/30 rounded-lg cursor-pointer hover:bg-white hover:text-brand-red transition-all">
+                                <input type="radio" name="amount" class="hidden">
+                                <span class="font-bold">R100</span>
+                            </label>
+                            <label
+                                class="flex items-center justify-center p-3 border border-white/30 rounded-lg cursor-pointer hover:bg-white hover:text-brand-red transition-all">
+                                <input type="radio" name="amount" class="hidden">
+                                <span class="font-bold">R200</span>
+                            </label>
+                            <label
+                                class="flex items-center justify-center p-3 border border-white/30 rounded-lg cursor-pointer hover:bg-white hover:text-brand-red transition-all">
+                                <input type="radio" name="amount" class="hidden">
+                                <span class="font-bold">R500</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full lg:w-auto bg-white text-brand-red font-black uppercase tracking-widest px-12 py-5 rounded-lg hover:bg-brand-dark hover:text-white transition-all shadow-xl">
+                        Donate Now
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="causes" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="flex items-center justify-center space-x-4 mb-4">
+                    <div class="w-12 h-[2px] bg-brand-red"></div>
+                    <span class="text-brand-red font-bold uppercase tracking-[0.3em] text-sm">Our Focus Areas</span>
+                    <div class="w-12 h-[2px] bg-brand-red"></div>
+                </div>
+                <h2 class="text-4xl lg:text-6xl font-serif text-slate-900 mb-6 italic">Our Causes</h2>
+                <p class="text-slate-600 font-medium leading-relaxed">Dedicated to sustainable social development and
+                    justice through these targeted initiatives.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-10 items-stretch">
+                <div
+                    class="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 flex flex-col md:flex-row overflow-hidden group hover:shadow-2xl transition-all duration-500">
+                    <div class="md:w-2/5 relative min-h-[250px]">
+                        <img src="https://images.unsplash.com/photo-1488415032361-b7e238421f1b?auto=format&fit=crop&q=80&w=800"
+                            alt="Community Meal"
+                            class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="md:w-3/5 p-10 flex flex-col justify-center">
+                        <div
+                            class="w-14 h-14 bg-red-50 text-brand-red rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-bowl-food"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold mb-4 text-slate-900 tracking-tight">Fund for Poverty</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">One of our objectives is to give hope to
+                            the poor, we need funds to feed and train the poor so they are able to continuously feed
+                            themselves and those close to them.</p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 flex flex-col md:flex-row overflow-hidden group hover:shadow-2xl transition-all duration-500">
+                    <div class="md:w-2/5 relative min-h-[250px]">
+                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80&w=800"
+                            alt="Support and Relief"
+                            class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="md:w-3/5 p-10 flex flex-col justify-center">
+                        <div
+                            class="w-14 h-14 bg-red-50 text-brand-red rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold mb-4 text-slate-900 tracking-tight">Fund for Extra Activities
+                        </h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">Violence of any kind is unbearable
+                            visible in our society, we need every assistance we can get for us to be able to attend to
+                            any unfortunate incidents that our society encounter everyday.</p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 flex flex-col md:flex-row-reverse overflow-hidden group hover:shadow-2xl transition-all duration-500">
+                    <div class="md:w-2/5 relative min-h-[250px]">
+                        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&q=80&w=800"
+                            alt="Handshake Agreement"
+                            class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="md:w-3/5 p-10 flex flex-col justify-center">
+                        <div
+                            class="w-14 h-14 bg-red-50 text-brand-red rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold mb-4 text-slate-900 tracking-tight">Fund for Working Class
+                        </h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">This is the class that has been neglected
+                            for a long time. Izwi Labantu Forum is ready to listen and oblige on delivery towards South
+                            African working-class society.</p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 flex flex-col md:flex-row-reverse overflow-hidden group hover:shadow-2xl transition-all duration-500">
+                    <div class="md:w-2/5 relative min-h-[250px]">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800"
+                            alt="Business Vision"
+                            class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="md:w-3/5 p-10 flex flex-col justify-center">
+                        <div
+                            class="w-14 h-14 bg-red-50 text-brand-red rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold mb-4 text-slate-900 tracking-tight">Small Businesses &
+                            Entrepreneurs</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">Help us to help small businesses,
+                            entrepreneurs and community projects that have already taken off the ground but need
+                            resources to keep the fire burning.</p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 flex flex-col md:flex-row overflow-hidden group hover:shadow-2xl transition-all duration-500">
+                    <div class="md:w-2/5 relative min-h-[250px]">
+                        <img src="https://images.unsplash.com/photo-1516939884455-1445c8652f83?auto=format&fit=crop&q=80&w=800"
+                            alt="Community Building"
+                            class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="md:w-3/5 p-10 flex flex-col justify-center">
+                        <div
+                            class="w-14 h-14 bg-red-50 text-brand-red rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-house-medical"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold mb-4 text-slate-900 tracking-tight">Fund for Home</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">To us, a HOME is also a place of societal
+                            gathering, e.g. Churches, Community Halls, Clinics etc. where community unites in support of
+                            one another.</p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 flex flex-col md:flex-row overflow-hidden group hover:shadow-2xl transition-all duration-500">
+                    <div class="md:w-2/5 relative min-h-[250px]">
+                        <img src="https://images.unsplash.com/photo-1503676899687-74901ba51c59?auto=format&fit=crop&q=80&w=800"
+                            alt="Learning and Growth"
+                            class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="md:w-3/5 p-10 flex flex-col justify-center">
+                        <div
+                            class="w-14 h-14 bg-red-50 text-brand-red rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold mb-4 text-slate-900 tracking-tight">Fund for Education</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">A process of facilitating learning of any
+                            kind and the acquisition of knowledge, skills, values, beliefs and habits, beyond just
+                            prescribed basic and higher education.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="volunteer-impact" class="relative overflow-hidden">
+
+        <div class="relative py-24 lg:py-32 flex items-center justify-center text-center px-6">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1920"
+                    alt="Join Hands" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
+            </div>
+
+            <div class="relative z-10 max-w-4xl">
+                <h2 class="text-4xl lg:text-6xl font-serif text-white mb-4 italic">Become a Volunteer</h2>
+                <p class="text-xl lg:text-2xl text-white/90 font-medium mb-10 tracking-wide">
+                    Join your hand with us for a better life and beautiful future.
+                </p>
+                <a href="#welcome"
+                    class="inline-block bg-white text-brand-dark px-12 py-4 rounded-lg font-black uppercase tracking-widest hover:bg-brand-red hover:text-white transition-all shadow-2xl">
+                    Join Us
+                </a>
+            </div>
+        </div>
+
+        <div class="relative py-24 lg:py-40 flex items-center px-6">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1524062731217-640ba3c263d0?auto=format&fit=crop&q=80&w=1920"
+                    alt="Community Support" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-brand-dark/80"></div>
+            </div>
+
+            <div class="container mx-auto relative z-10">
+                <div class="max-w-3xl lg:ml-auto text-right lg:text-left">
+                    <h2 class="text-4xl lg:text-6xl font-serif text-white mb-8">We Need Your Help</h2>
+
+                    <div class="space-y-6">
+                        <p class="text-xl lg:text-2xl text-brand-red font-bold italic leading-relaxed">
+                            Let’s stop this hunger, the marginalised, give hope to the hopeless, instil stability,
+                            well-being and satisfaction amongst our society…
+                        </p>
+
+                        <div class="space-y-4 text-white/80 leading-relaxed text-lg font-medium">
+                            <p>
+                                Izwi Labantu Forum is dedicated in feeding and empowering the less fortunate and the
+                                underprivileged.
+                            </p>
+                            <p class="text-base text-white/60">
+                                Our communities are at war with each other, crimes escalating every day, discrimination
+                                of any kind a challenge, communication from bottom to top a frustration and means of
+                                putting bread one’s table a stumble block!!!
+                            </p>
+                        </div>
+
+                        <div class="pt-8">
+                            <a href="#donate"
+                                class="inline-block bg-brand-red text-white px-12 py-5 rounded-xl font-black uppercase tracking-widest hover:bg-white hover:text-brand-red transition-all shadow-xl shadow-red-900/20">
+                                Donate Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark text-slate-500 pt-24 pb-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div
+                            class="w-10 h-10 bg-brand-red rounded-lg flex items-center justify-center text-white font-bold">
+                            IL</div>
+                        <span class="text-white font-bold text-xl tracking-tighter uppercase">Izwi Labantu Forum</span>
+                    </div>
+                    <p class="text-sm max-w-xs">Promoting social justice and political causes through communal
+                        empowerment.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#"
+                        class="w-12 h-12 rounded-full border border-slate-800 flex items-center justify-center hover:bg-brand-red hover:border-brand-red hover:text-white transition-all"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"
+                        class="w-12 h-12 rounded-full border border-slate-800 flex items-center justify-center hover:bg-brand-red hover:border-brand-red hover:text-white transition-all"><i
+                            class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"
+                        class="w-12 h-12 rounded-full border border-slate-800 flex items-center justify-center hover:bg-brand-red hover:border-brand-red hover:text-white transition-all"><i
+                            class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="border-t border-slate-900 pt-8 text-center text-[10px] font-bold uppercase tracking-[0.4em]">
+                &copy; 2026 Izwi Labantu Forum NPC. Built with Purpose.
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
